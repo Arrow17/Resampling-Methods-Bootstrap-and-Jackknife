@@ -1,5 +1,5 @@
 
-# Instalando librerias
+# Librerias
 
 library(boot)
 library(bootstrap)
@@ -25,14 +25,12 @@ for(i in 1:100){
 }
 
 # Graficamente
-x11()
 hist(hat.rho.menos.1, main='Estimaciones leave-one-out', xlab = expression(hat(rho)['-1']))
 
 # Lo mismo pero usando la libreria bootstrap
 theta.n <- function(x, xdata) { cor(xdata[x,1],xdata[x,2])} 
 jack <- jackknife(1:100, theta.n, datos)
 
-x11()
 print(jack)
 hist(jack$jack.values, main = 'Estimaciones leave-one-out', xlab = expression(hat(rho)['-1']))
 
@@ -64,7 +62,6 @@ for(i in 1:B){
   print(i)
 }
 
-x11()
 hist(R2a, xlab = expression(R[aj]^2), main= 'Distribucion empirica del R^2 ajustado')
 
 sd(R2a)
